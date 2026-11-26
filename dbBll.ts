@@ -20,13 +20,18 @@ function toDecimalOrNull(value: string | null | undefined): Prisma.Decimal | nul
     }
 }
 
-/** 价格字符串 → Decimal；超长（异常行情）按旧逻辑记为 9999，空值返回 null */
+/** 价格字符串 → Decimal；空值/NaN/超出列精度范围返回 null
+ *  注意：不能按字符串长度判断（原逻辑把 >7 字符的价格记为 9999，会把
+ *  上万点的指数如深证成指错写成 9999），只拦截明显非法的值。 */
 function toPrice(value: string | null | undefined): Prisma.Decimal | null {
     if (value == null) return null;
     const text = String(value).trim();
-    if (!text) return null;
+    if (!text || text == '-' || /^nan$/i.test(text)) return null;
+    const num = Number(text);
+    // Decimal(12,4) 上限 99999999.9999
+    if (!Number.isFinite(num) || Math.abs(num) > 99999999.9999) return null;
     try {
-        return new Prisma.Decimal(text.length > 7 ? "9999" : text);
+        return new Prisma.Decimal(text);
     } catch {
         return null;
     }
