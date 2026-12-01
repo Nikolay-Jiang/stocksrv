@@ -25,7 +25,15 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "start": "nodemon Main.ts"
+    "start": "ts-node DayLog.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "prisma:generate": "prisma generate",
+    "daylog": "ts-node DayLog.ts",
+    "dayreport": "ts-node DayReport.ts",
+    "dayreport:tech": "ts-node DayReportTech.ts",
+    "dayreport:backfill": "ts-node DayReport2.ts",
+    "update-codes": "ts-node UpdateAllCodeName.ts"
   },
   "keywords": [],
   "author": "",

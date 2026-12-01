@@ -1,3 +1,6 @@
+import dotenv from 'dotenv';
+dotenv.config({ quiet: true });
+
 import winston from 'winston';
 import DailyRotateFile from 'winston-daily-rotate-file';
 import path from 'path';
